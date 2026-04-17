@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Foro Médico — MedLink MX</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mark">M</div>
+      <span class="logo-text">MedLink <em>MX</em></span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="index.html" class="nav-item">
+        <svg viewBox="0 0 24 24"><path d="M3 12l9-9 9 9M5 10v9a1 1 0 001 1h4v-5h4v5h4a1 1 0 001-1v-9"/></svg>
+        <span>Inicio</span>
+      </a>
+      <a href="pacientes.html" class="nav-item">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        <span>Pacientes</span>
+      </a>
+      <a href="historial.html" class="nav-item">
+        <svg viewBox="0 0 24 24"><path d="M9 12h6M9 16h6M9 8h6M5 4h14a1 1 0 011 1v14a1 1 0 01-1 1H5a1 1 0 01-1-1V5a1 1 0 011-1z"/></svg>
+        <span>Expedientes</span>
+      </a>
+      <a href="foro.html" class="nav-item active">
+        <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        <span>Foro Médico</span>
+      </a>
+      <a href="#" class="nav-item">
+        <svg viewBox="0 0 24 24"><path d="M15 17h5l-1.4-1.4A7 7 0 1012 19v-1"/><circle cx="12" cy="12" r="3"/></svg>
+        <span>Alertas</span>
+        <span class="badge">3</span>
+      </a>
+      <a href="#" class="nav-item">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        <span>Configuración</span>
+      </a>
+    </nav>
+    <div class="sidebar-profile">
+      <div class="profile-avatar">DR</div>
+      <div class="profile-info">
+        <p class="profile-name">Dr. Ramírez</p>
+        <p class="profile-role">Medicina General</p>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="text" placeholder="Buscar en el foro…"/>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn-primary" onclick="toggleThread()">+ Nueva discusión</button>
+      </div>
+    </header>
+
+    <section class="page-header">
+      <h1>Foro Médico <span class="intergenerational-badge">🤝 Intergeneracional</span></h1>
+      <p>Espacio de debate clínico entre médicos de toda la República Mexicana — distintas generaciones, un mismo compromiso.</p>
+    </section>
+
+    <!-- FORO LAYOUT -->
+    <div class="foro-layout">
+
+      <!-- THREAD LIST -->
+      <div class="thread-list">
+
+        <!-- CATEGORY FILTERS -->
+        <div class="filter-bar">
+          <button class="filter-btn active">Todos</button>
+          <button class="filter-btn">Cardiología</button>
+          <button class="filter-btn">Pediatría</button>
+          <button class="filter-btn">Geriatría</button>
+          <button class="filter-btn">Neumología</button>
+          <button class="filter-btn">Casos clínicos</button>
+        </div>
+
+        <!-- ACTIVE THREAD OPEN -->
+        <div class="thread-item expanded" id="mainThread">
+          <div class="thread-header">
+            <div class="thread-tags">
+              <span class="ftag">Cardiología</span>
+              <span class="ftag hot">🔥 Activo</span>
+              <span class="ftag interg">👥 3 generaciones</span>
+            </div>
+            <h3>¿Cuándo considerar anticoagulación en FA con CHA₂DS₂-VASc ≥ 2?</h3>
+            <div class="thread-meta">
+              <div class="thread-author">
+                <div class="net-avatar">CO</div>
+                <div><p class="net-name">Dr. Carlos Orozco</p><p class="net-role">Cardiólogo · 30 años de experiencia · CDMX</p></div>
+              </div>
+              <div class="thread-stats">
+                <span>💬 23 respuestas</span>
+                <span>👁 142 vistas</span>
+                <span>🕐 hace 2h</span>
+              </div>
+            </div>
+            <p class="thread-body">En mi práctica he visto que muchos colegas jóvenes inician anticoagulación de forma más agresiva siguiendo las guías ACC/AHA 2023 sin considerar el contexto socioeconómico del paciente. ¿Cómo balancean el riesgo tromboembólico vs. hemorrágico en pacientes de bajos recursos sin acceso a controles de INR frecuentes?</p>
+          </div>
+
+          <!-- REPLIES -->
+          <div class="replies">
+
+            <div class="reply">
+              <div class="reply-author">
+                <div class="net-avatar female">MS</div>
+                <div><p class="net-name">Dra. Marta Salinas</p><p class="net-role gen-junior">Médico residente · 2 años · Guadalajara</p></div>
+                <span class="gen-tag junior">Generación joven</span>
+              </div>
+              <p>En la residencia nos enseñaron que en pacientes con CHA₂DS₂-VASc ≥ 2, los NACOs (rivaroxabán, apixabán) son preferibles sobre warfarina precisamente por no requerir monitoreo frecuente. ¿Qué porcentaje de sus pacientes con FA realmente no puede costear un NACO con el esquema del IMSS?</p>
+              <div class="reply-meta"><span>hace 1.5h</span><button class="reply-like">👍 12</button></div>
+            </div>
+
+            <div class="reply">
+              <div class="reply-author">
+                <div class="net-avatar">JF</div>
+                <div><p class="net-name">Dr. Julio Fuentes</p><p class="net-role gen-senior">Geriatra · 25 años · Monterrey</p></div>
+                <span class="gen-tag senior">Generación senior</span>
+              </div>
+              <p>Comparto la preocupación del Dr. Orozco. En pacientes adultos mayores con FA y caídas frecuentes, el riesgo hemorrágico puede superar al tromboembólico. He tenido casos donde la familia prefiere asumir el riesgo tromboembólico antes que el hemorrágico. El contexto familiar y funcional es determinante y las guías no siempre lo capturan.</p>
+              <div class="reply-meta"><span>hace 45min</span><button class="reply-like">👍 18</button></div>
+            </div>
+
+            <div class="reply">
+              <div class="reply-author">
+                <div class="net-avatar female">PV</div>
+                <div><p class="net-name">Dra. Patricia Vega</p><p class="net-role gen-mid">Neuróloga · 12 años · Puebla</p></div>
+                <span class="gen-tag mid">Generación media</span>
+              </div>
+              <p>Desde neurología vemos las consecuencias de la FA no anticoagulada: embolias cardioembólicas devastadoras, especialmente en mujeres &gt;65 años. Mi perspectiva: cualquier score ≥2 debe anticoagularse salvo contraindicación absoluta. El costo de un EVC supera por mucho el del medicamento. ¿Existe algún programa en el IMSS para subsidiar NACOs?</p>
+              <div class="reply-meta"><span>hace 20min</span><button class="reply-like">👍 9</button></div>
+            </div>
+
+            <!-- NEW REPLY FORM -->
+            <div class="new-reply">
+              <div class="net-avatar">DR</div>
+              <div class="reply-input-area">
+                <textarea placeholder="Comparte tu perspectiva clínica…" rows="3" id="replyInput"></textarea>
+                <div class="reply-actions">
+                  <select class="reply-gen">
+                    <option>🏷 Mi experiencia: 5 años</option>
+                    <option>🏷 Mi experiencia: 10 años</option>
+                    <option>🏷 Mi experiencia: 20+ años</option>
+                  </select>
+                  <button class="btn-primary" onclick="addReply()">Responder</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- OTHER THREADS -->
+        <div class="thread-item" onclick="window.location='foro.html'">
+          <div class="thread-tags"><span class="ftag">Pediatría</span></div>
+          <h3>Vacuna contra dengue: ¿aplicar en zona endémica sin serología previa?</h3>
+          <div class="thread-meta">
+            <div class="thread-author">
+              <div class="net-avatar female" style="width:28px;height:28px;font-size:10px">MS</div>
+              <span style="font-size:.8rem">Dra. Salinas + 5 médicos</span>
+            </div>
+            <div class="thread-stats"><span>💬 14</span><span>🕐 hace 3h</span></div>
+          </div>
+        </div>
+
+        <div class="thread-item" onclick="window.location='foro.html'">
+          <div class="thread-tags"><span class="ftag">Geriatría</span><span class="ftag new">Nuevo</span></div>
+          <h3>Manejo del dolor crónico en adultos mayores: opioides vs. alternativas no farmacológicas</h3>
+          <div class="thread-meta">
+            <div class="thread-author">
+              <div class="net-avatar" style="width:28px;height:28px;font-size:10px">JF</div>
+              <span style="font-size:.8rem">Dr. Fuentes + 2 médicos</span>
+            </div>
+            <div class="thread-stats"><span>💬 5</span><span>🕐 hace 6h</span></div>
+          </div>
+        </div>
+
+        <div class="thread-item" onclick="window.location='foro.html'">
+          <div class="thread-tags"><span class="ftag">Casos clínicos</span><span class="ftag interg">👥 Colaborativo</span></div>
+          <h3>Caso: Mujer 45 años con disnea progresiva y datos de falla cardíaca sin antecedentes — busco orientación</h3>
+          <div class="thread-meta">
+            <div class="thread-author">
+              <div class="net-avatar" style="width:28px;height:28px;font-size:10px">DR</div>
+              <span style="font-size:.8rem">Dr. Ramírez + 6 médicos</span>
+            </div>
+            <div class="thread-stats"><span>💬 31</span><span>🕐 hace 1 día</span></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- SIDEBAR -->
+      <div class="foro-sidebar">
+        <div class="card" style="margin-bottom:1.5rem">
+          <h3 style="font-size:1rem;margin-bottom:1rem;font-family:'DM Serif Display'">🏆 Médicos destacados</h3>
+          <div class="network-list">
+            <div class="network-item">
+              <div class="net-avatar">CO</div>
+              <div class="net-info"><p class="net-name">Dr. Orozco</p><p class="net-role">42 respuestas</p></div>
+            </div>
+            <div class="network-item">
+              <div class="net-avatar female">MS</div>
+              <div class="net-info"><p class="net-name">Dra. Salinas</p><p class="net-role">38 respuestas</p></div>
+            </div>
+            <div class="network-item">
+              <div class="net-avatar">JF</div>
+              <div class="net-info"><p class="net-name">Dr. Fuentes</p><p class="net-role">29 respuestas</p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:1rem;margin-bottom:1rem;font-family:'DM Serif Display'">📊 Temas populares</h3>
+          <div class="popular-tags">
+            <span class="pop-tag">Hipertensión</span>
+            <span class="pop-tag">Diabetes</span>
+            <span class="pop-tag">Cardiología</span>
+            <span class="pop-tag">Asma</span>
+            <span class="pop-tag">Antibióticos</span>
+            <span class="pop-tag">Pediatría</span>
+            <span class="pop-tag">Dolor crónico</span>
+            <span class="pop-tag">FA</span>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:1.5rem; background: var(--accent-light); border: 1px solid var(--accent)">
+          <h3 style="font-size:.95rem;margin-bottom:.5rem;color:var(--accent)">💡 ¿Qué es la colaboración intergeneracional?</h3>
+          <p style="font-size:.8rem;color:var(--text-muted);line-height:1.6">En MedLink MX valoramos los debates donde participan médicos de distintas generaciones. Los residentes aportan conocimiento actualizado; los especialistas con experiencia aportan perspectiva clínica. Juntos, mejoran la atención al paciente.</p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- NEW THREAD FORM -->
+  <div class="modal-overlay" id="newThreadModal" style="display:none" onclick="toggleThread()">
+    <div class="modal" onclick="event.stopPropagation()" style="max-width:600px">
+      <div class="modal-header">
+        <h2>Nueva Discusión</h2>
+        <button class="modal-close" onclick="toggleThread()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Título de la discusión</label>
+          <input type="text" placeholder="Describe brevemente tu pregunta o caso clínico"/>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Especialidad</label>
+            <select><option>Cardiología</option><option>Pediatría</option><option>Geriatría</option><option>Neumología</option><option>Casos clínicos</option><option>Medicina General</option></select>
+          </div>
+          <div class="form-group">
+            <label>Tipo</label>
+            <select><option>Debate clínico</option><option>Caso clínico</option><option>Consulta rápida</option><option>Actualización</option></select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Descripción</label>
+          <textarea rows="5" placeholder="Desarrolla tu pregunta, caso o tema de debate. Incluye datos clínicos relevantes si aplica…"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="toggleThread()">Cancelar</button>
+        <button class="btn-primary" onclick="toggleThread()">Publicar discusión</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

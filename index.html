@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MedLink MX — Historial Clínico Nacional</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mark">M</div>
+      <span class="logo-text">MedLink <em>MX</em></span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="index.html" class="nav-item active">
+        <svg viewBox="0 0 24 24"><path d="M3 12l9-9 9 9M5 10v9a1 1 0 001 1h4v-5h4v5h4a1 1 0 001-1v-9"/></svg>
+        <span>Inicio</span>
+      </a>
+      <a href="pacientes.html" class="nav-item">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        <span>Pacientes</span>
+      </a>
+      <a href="historial.html" class="nav-item">
+        <svg viewBox="0 0 24 24"><path d="M9 12h6M9 16h6M9 8h6M5 4h14a1 1 0 011 1v14a1 1 0 01-1 1H5a1 1 0 01-1-1V5a1 1 0 011-1z"/></svg>
+        <span>Expedientes</span>
+      </a>
+      <a href="foro.html" class="nav-item">
+        <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        <span>Foro Médico</span>
+      </a>
+      <a href="#" class="nav-item">
+        <svg viewBox="0 0 24 24"><path d="M15 17h5l-1.4-1.4A7 7 0 1012 19v-1"/><circle cx="12" cy="12" r="3"/></svg>
+        <span>Notificaciones</span>
+        <span class="badge">3</span>
+      </a>
+      <a href="#" class="nav-item">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        <span>Configuración</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-profile">
+      <div class="profile-avatar">DR</div>
+      <div class="profile-info">
+        <p class="profile-name">Dr. Ramírez</p>
+        <p class="profile-role">Medicina General</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="topbar-search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="text" placeholder="Buscar paciente por nombre o CURP…" id="searchInput" oninput="filterPatients()" />
+      </div>
+      <div class="topbar-actions">
+        <button class="btn-primary" onclick="window.location='pacientes.html'">+ Nuevo Paciente</button>
+        <div class="notif-bell">
+          <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg>
+          <span class="notif-dot"></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO GREETING -->
+    <section class="hero-greeting">
+      <div class="greeting-text">
+        <h1>Buenos días, <span>Dr. Velázquez</span></h1>
+        <p>Tienes <strong>3 expedientes</strong> pendientes de revisión y <strong>2 consultas</strong> hoy.</p>
+      </div>
+      <div class="greeting-date">
+        <p class="date-label">Hoy</p>
+        <p class="date-value" id="todayDate"></p>
+      </div>
+    </section>
+
+    <!-- STATS STRIP -->
+    <section class="stats-strip">
+      <div class="stat-card">
+        <p class="stat-number">1,284</p>
+        <p class="stat-label">Pacientes registrados</p>
+        <div class="stat-trend up">↑ 12 este mes</div>
+      </div>
+      <div class="stat-card">
+        <p class="stat-number">342</p>
+        <p class="stat-label">Expedientes compartidos</p>
+        <div class="stat-trend up">↑ 8 esta semana</div>
+      </div>
+      <div class="stat-card">
+        <p class="stat-number">58</p>
+        <p class="stat-label">Médicos en la red</p>
+        <div class="stat-trend up">↑ 4 nuevos</div>
+      </div>
+      <div class="stat-card">
+        <p class="stat-number">17</p>
+        <p class="stat-label">Debates activos en foro</p>
+        <div class="stat-trend neutral">→ Sin cambio</div>
+      </div>
+    </section>
+
+    <!-- CONTENT GRID -->
+    <section class="content-grid">
+
+      <!-- RECENT PATIENTS -->
+      <div class="card wide">
+        <div class="card-header">
+          <h2>Pacientes Recientes</h2>
+          <a href="pacientes.html" class="card-link">Ver todos →</a>
+        </div>
+        <table class="patients-table" id="patientsTable">
+          <thead>
+            <tr>
+              <th>Paciente</th>
+              <th>CURP</th>
+              <th>Edad</th>
+              <th>Última visita</th>
+              <th>Estado</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr onclick="window.location='historial.html'">
+              <td><div class="patient-cell"><div class="pat-avatar female">LG</div><div><p class="pat-name">Laura González</p><p class="pat-spec">Diabetes Tipo 2</p></div></div></td>
+              <td class="mono">GOML890312MDFNR04</td>
+              <td>35</td>
+              <td>14 Abr 2025</td>
+              <td><span class="tag tag-yellow">Seguimiento</span></td>
+              <td><a href="historial.html" class="row-link">Ver expediente →</a></td>
+            </tr>
+            <tr>
+              <td><div class="patient-cell"><div class="pat-avatar male">JM</div><div><p class="pat-name">Jorge Mendoza</p><p class="pat-spec">Hipertensión</p></div></div></td>
+              <td class="mono">MEJO750601HDFNDR09</td>
+              <td>50</td>
+              <td>10 Abr 2025</td>
+              <td><span class="tag tag-green">Estable</span></td>
+              <td><a href="historial.html" class="row-link">Ver expediente →</a></td>
+            </tr>
+            <tr>
+              <td><div class="patient-cell"><div class="pat-avatar female">AP</div><div><p class="pat-name">Ana Pérez</p><p class="pat-spec">Asma</p></div></div></td>
+              <td class="mono">PERA001120MDFRZN01</td>
+              <td>24</td>
+              <td>08 Abr 2025</td>
+              <td><span class="tag tag-red">Urgente</span></td>
+              <td><a href="historial.html" class="row-link">Ver expediente →</a></td>
+            </tr>
+            <tr>
+              <td><div class="patient-cell"><div class="pat-avatar male">RH</div><div><p class="pat-name">Roberto Hernández</p><p class="pat-spec">Artritis</p></div></div></td>
+              <td class="mono">HERA551030HDFRNB06</td>
+              <td>70</td>
+              <td>05 Abr 2025</td>
+              <td><span class="tag tag-green">Estable</span></td>
+              <td><a href="historial.html" class="row-link">Ver expediente →</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- FORO PREVIEW -->
+      <div class="card">
+        <div class="card-header">
+          <h2>Foro Médico</h2>
+          <a href="foro.html" class="card-link">Ver foro →</a>
+        </div>
+        <div class="forum-preview">
+          <div class="forum-item" onclick="window.location='foro.html'">
+            <div class="forum-tags"><span class="ftag">Cardiología</span><span class="ftag hot">🔥 Activo</span></div>
+            <p class="forum-title">¿Cuándo considerar anticoagulación en FA con CHA₂DS₂?</p>
+            <div class="forum-meta"><span>Dr. Orozco + 8 médicos</span><span>23 respuestas</span></div>
+          </div>
+          <div class="forum-item" onclick="window.location='foro.html'">
+            <div class="forum-tags"><span class="ftag">Pediatría</span></div>
+            <p class="forum-title">Vacuna contra dengue: ¿aplicar en zona endémica sin serología previa?</p>
+            <div class="forum-meta"><span>Dra. Salinas + 5 médicos</span><span>14 respuestas</span></div>
+          </div>
+          <div class="forum-item" onclick="window.location='foro.html'">
+            <div class="forum-tags"><span class="ftag">Geriatría</span><span class="ftag new">Nuevo</span></div>
+            <p class="forum-title">Manejo del dolor crónico en adultos mayores: opioides vs. alternativas</p>
+            <div class="forum-meta"><span>Dr. Fuentes + 2 médicos</span><span>5 respuestas</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NETWORK -->
+      <div class="card">
+        <div class="card-header">
+          <h2>Red de Médicos</h2>
+          <a href="#" class="card-link">Ver red →</a>
+        </div>
+        <div class="network-list">
+          <div class="network-item">
+            <div class="net-avatar">CO</div>
+            <div class="net-info"><p class="net-name">Dr. Carlos Orozco</p><p class="net-role">Cardiólogo · CDMX</p></div>
+            <span class="online-dot"></span>
+          </div>
+          <div class="network-item">
+            <div class="net-avatar female">MS</div>
+            <div class="net-info"><p class="net-name">Dra. Marta Salinas</p><p class="net-role">Pediatra · Guadalajara</p></div>
+            <span class="online-dot"></span>
+          </div>
+          <div class="network-item">
+            <div class="net-avatar">JF</div>
+            <div class="net-info"><p class="net-name">Dr. Julio Fuentes</p><p class="net-role">Geriatra · Monterrey</p></div>
+            <span class="away-dot"></span>
+          </div>
+          <div class="network-item">
+            <div class="net-avatar female">PV</div>
+            <div class="net-info"><p class="net-name">Dra. Patricia Vega</p><p class="net-role">Neuróloga · Puebla</p></div>
+            <span class="away-dot"></span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

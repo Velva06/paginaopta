@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pacientes — MedLink MX</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mark">M</div>
+      <span class="logo-text">MedLink <em>MX</em></span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="index.html" class="nav-item">
+        <svg viewBox="0 0 24 24"><path d="M3 12l9-9 9 9M5 10v9a1 1 0 001 1h4v-5h4v5h4a1 1 0 001-1v-9"/></svg>
+        <span>Inicio</span>
+      </a>
+      <a href="pacientes.html" class="nav-item active">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        <span>Pacientes</span>
+      </a>
+      <a href="historial.html" class="nav-item">
+        <svg viewBox="0 0 24 24"><path d="M9 12h6M9 16h6M9 8h6M5 4h14a1 1 0 011 1v14a1 1 0 01-1 1H5a1 1 0 01-1-1V5a1 1 0 011-1z"/></svg>
+        <span>Expedientes</span>
+      </a>
+      <a href="foro.html" class="nav-item">
+        <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        <span>Foro Médico</span>
+      </a>
+      <a href="#" class="nav-item">
+        <svg viewBox="0 0 24 24"><path d="M15 17h5l-1.4-1.4A7 7 0 1012 19v-1"/><circle cx="12" cy="12" r="3"/></svg>
+        <span>Alertas</span>
+        <span class="badge">3</span>
+      </a>
+      <a href="#" class="nav-item">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        <span>Configuración</span>
+      </a>
+    </nav>
+    <div class="sidebar-profile">
+      <div class="profile-avatar">DR</div>
+      <div class="profile-info">
+        <p class="profile-name">Dr. Ramírez</p>
+        <p class="profile-role">Medicina General</p>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="text" placeholder="Buscar por nombre, CURP o enfermedad…" id="searchInput" oninput="filterCards()" />
+      </div>
+      <div class="topbar-actions">
+        <button class="btn-primary" onclick="openModal()">+ Registrar Paciente</button>
+      </div>
+    </header>
+
+    <section class="page-header">
+      <h1>Pacientes <span class="count-pill">1,284</span></h1>
+      <p>Base de datos nacional — todos los expedientes accesibles a médicos registrados</p>
+    </section>
+
+    <!-- FILTERS -->
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="setFilter(this,'all')">Todos</button>
+      <button class="filter-btn" onclick="setFilter(this,'urgente')">Urgente</button>
+      <button class="filter-btn" onclick="setFilter(this,'seguimiento')">Seguimiento</button>
+      <button class="filter-btn" onclick="setFilter(this,'estable')">Estable</button>
+      <select class="filter-select">
+        <option value="">Especialidad</option>
+        <option>Cardiología</option>
+        <option>Pediatría</option>
+        <option>Medicina General</option>
+        <option>Geriatría</option>
+        <option>Neurología</option>
+      </select>
+    </div>
+
+    <!-- PATIENT CARDS -->
+    <div class="patients-grid" id="patientCards">
+
+      <div class="patient-card urgente" onclick="window.location='historial.html'">
+        <div class="pc-header">
+          <div class="pc-avatar female">AP</div>
+          <div class="pc-info">
+            <h3>Ana Pérez</h3>
+            <p class="pc-curp mono">PERA001120MDFRZN01</p>
+          </div>
+          <span class="tag tag-red">Urgente</span>
+        </div>
+        <div class="pc-details">
+          <div class="pc-detail"><label>Edad</label><span>24 años</span></div>
+          <div class="pc-detail"><label>Sexo</label><span>Femenino</span></div>
+          <div class="pc-detail"><label>Tipo de sangre</label><span>O+</span></div>
+          <div class="pc-detail"><label>Última visita</label><span>08 Abr 2025</span></div>
+        </div>
+        <div class="pc-conditions">
+          <span class="cond-tag">Asma</span>
+          <span class="cond-tag">Rinitis alérgica</span>
+        </div>
+        <div class="pc-footer">
+          <span class="pc-doctor">Dr. Ramírez</span>
+          <a href="historial.html" class="pc-link">Ver expediente →</a>
+        </div>
+      </div>
+
+      <div class="patient-card seguimiento" onclick="window.location='historial.html'">
+        <div class="pc-header">
+          <div class="pc-avatar female">LG</div>
+          <div class="pc-info">
+            <h3>Laura González</h3>
+            <p class="pc-curp mono">GOML890312MDFNR04</p>
+          </div>
+          <span class="tag tag-yellow">Seguimiento</span>
+        </div>
+        <div class="pc-details">
+          <div class="pc-detail"><label>Edad</label><span>35 años</span></div>
+          <div class="pc-detail"><label>Sexo</label><span>Femenino</span></div>
+          <div class="pc-detail"><label>Tipo de sangre</label><span>A+</span></div>
+          <div class="pc-detail"><label>Última visita</label><span>14 Abr 2025</span></div>
+        </div>
+        <div class="pc-conditions">
+          <span class="cond-tag">Diabetes Tipo 2</span>
+          <span class="cond-tag">Obesidad</span>
+        </div>
+        <div class="pc-footer">
+          <span class="pc-doctor">Dr. Ramírez</span>
+          <a href="historial.html" class="pc-link">Ver expediente →</a>
+        </div>
+      </div>
+
+      <div class="patient-card estable" onclick="window.location='historial.html'">
+        <div class="pc-header">
+          <div class="pc-avatar male">JM</div>
+          <div class="pc-info">
+            <h3>Jorge Mendoza</h3>
+            <p class="pc-curp mono">MEJO750601HDFNDR09</p>
+          </div>
+          <span class="tag tag-green">Estable</span>
+        </div>
+        <div class="pc-details">
+          <div class="pc-detail"><label>Edad</label><span>50 años</span></div>
+          <div class="pc-detail"><label>Sexo</label><span>Masculino</span></div>
+          <div class="pc-detail"><label>Tipo de sangre</label><span>B+</span></div>
+          <div class="pc-detail"><label>Última visita</label><span>10 Abr 2025</span></div>
+        </div>
+        <div class="pc-conditions">
+          <span class="cond-tag">Hipertensión</span>
+          <span class="cond-tag">Dislipidemia</span>
+        </div>
+        <div class="pc-footer">
+          <span class="pc-doctor">Dra. Salinas</span>
+          <a href="historial.html" class="pc-link">Ver expediente →</a>
+        </div>
+      </div>
+
+      <div class="patient-card estable" onclick="window.location='historial.html'">
+        <div class="pc-header">
+          <div class="pc-avatar male">RH</div>
+          <div class="pc-info">
+            <h3>Roberto Hernández</h3>
+            <p class="pc-curp mono">HERA551030HDFRNB06</p>
+          </div>
+          <span class="tag tag-green">Estable</span>
+        </div>
+        <div class="pc-details">
+          <div class="pc-detail"><label>Edad</label><span>70 años</span></div>
+          <div class="pc-detail"><label>Sexo</label><span>Masculino</span></div>
+          <div class="pc-detail"><label>Tipo de sangre</label><span>AB-</span></div>
+          <div class="pc-detail"><label>Última visita</label><span>05 Abr 2025</span></div>
+        </div>
+        <div class="pc-conditions">
+          <span class="cond-tag">Artritis reumatoide</span>
+          <span class="cond-tag">Osteoporosis</span>
+        </div>
+        <div class="pc-footer">
+          <span class="pc-doctor">Dr. Fuentes</span>
+          <a href="historial.html" class="pc-link">Ver expediente →</a>
+        </div>
+      </div>
+
+      <div class="patient-card seguimiento" onclick="window.location='historial.html'">
+        <div class="pc-header">
+          <div class="pc-avatar female">MC</div>
+          <div class="pc-info">
+            <h3>María Castro</h3>
+            <p class="pc-curp mono">CASM920815MDFRSN05</p>
+          </div>
+          <span class="tag tag-yellow">Seguimiento</span>
+        </div>
+        <div class="pc-details">
+          <div class="pc-detail"><label>Edad</label><span>33 años</span></div>
+          <div class="pc-detail"><label>Sexo</label><span>Femenino</span></div>
+          <div class="pc-detail"><label>Tipo de sangre</label><span>O-</span></div>
+          <div class="pc-detail"><label>Última visita</label><span>01 Abr 2025</span></div>
+        </div>
+        <div class="pc-conditions">
+          <span class="cond-tag">Hipotiroidismo</span>
+          <span class="cond-tag">Anemia</span>
+        </div>
+        <div class="pc-footer">
+          <span class="pc-doctor">Dra. Vega</span>
+          <a href="historial.html" class="pc-link">Ver expediente →</a>
+        </div>
+      </div>
+
+      <div class="patient-card estable" onclick="window.location='historial.html'">
+        <div class="pc-header">
+          <div class="pc-avatar male">EL</div>
+          <div class="pc-info">
+            <h3>Ernesto López</h3>
+            <p class="pc-curp mono">LOPE680220HDFPZR07</p>
+          </div>
+          <span class="tag tag-green">Estable</span>
+        </div>
+        <div class="pc-details">
+          <div class="pc-detail"><label>Edad</label><span>57 años</span></div>
+          <div class="pc-detail"><label>Sexo</label><span>Masculino</span></div>
+          <div class="pc-detail"><label>Tipo de sangre</label><span>A-</span></div>
+          <div class="pc-detail"><label>Última visita</label><span>28 Mar 2025</span></div>
+        </div>
+        <div class="pc-conditions">
+          <span class="cond-tag">Diabetes Tipo 2</span>
+          <span class="cond-tag">Retinopatía</span>
+        </div>
+        <div class="pc-footer">
+          <span class="pc-doctor">Dr. Orozco</span>
+          <a href="historial.html" class="pc-link">Ver expediente →</a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- NEW PATIENT MODAL -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h2>Registrar Nuevo Paciente</h2>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nombre(s)</label>
+            <input type="text" placeholder="Nombre completo" />
+          </div>
+          <div class="form-group">
+            <label>Apellidos</label>
+            <input type="text" placeholder="Apellido paterno y materno" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>CURP</label>
+            <input type="text" placeholder="18 caracteres" maxlength="18" style="text-transform:uppercase" />
+          </div>
+          <div class="form-group">
+            <label>Fecha de nacimiento</label>
+            <input type="date" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Sexo</label>
+            <select><option>Masculino</option><option>Femenino</option><option>No especificado</option></select>
+          </div>
+          <div class="form-group">
+            <label>Tipo de sangre</label>
+            <select><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Alergias conocidas</label>
+          <input type="text" placeholder="Penicilina, látex, etc. (separar con coma)" />
+        </div>
+        <div class="form-group">
+          <label>Diagnóstico principal</label>
+          <input type="text" placeholder="Enfermedad o condición principal" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeModal()">Cancelar</button>
+        <button class="btn-primary" onclick="closeModal()">Registrar Paciente</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

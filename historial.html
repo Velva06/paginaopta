@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Expediente — Ana Pérez — MedLink MX</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mark">M</div>
+      <span class="logo-text">MedLink <em>MX</em></span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="index.html" class="nav-item">
+        <svg viewBox="0 0 24 24"><path d="M3 12l9-9 9 9M5 10v9a1 1 0 001 1h4v-5h4v5h4a1 1 0 001-1v-9"/></svg>
+        <span>Inicio</span>
+      </a>
+      <a href="pacientes.html" class="nav-item">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        <span>Pacientes</span>
+      </a>
+      <a href="historial.html" class="nav-item active">
+        <svg viewBox="0 0 24 24"><path d="M9 12h6M9 16h6M9 8h6M5 4h14a1 1 0 011 1v14a1 1 0 01-1 1H5a1 1 0 01-1-1V5a1 1 0 011-1z"/></svg>
+        <span>Expedientes</span>
+      </a>
+      <a href="foro.html" class="nav-item">
+        <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        <span>Foro Médico</span>
+      </a>
+      <a href="#" class="nav-item">
+        <svg viewBox="0 0 24 24"><path d="M15 17h5l-1.4-1.4A7 7 0 1012 19v-1"/><circle cx="12" cy="12" r="3"/></svg>
+        <span>Alertas</span>
+        <span class="badge">3</span>
+      </a>
+      <a href="#" class="nav-item">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        <span>Configuración</span>
+      </a>
+    </nav>
+    <div class="sidebar-profile">
+      <div class="profile-avatar">DR</div>
+      <div class="profile-info">
+        <p class="profile-name">Dr. Ramírez</p>
+        <p class="profile-role">Medicina General</p>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="breadcrumb">
+        <a href="pacientes.html">Pacientes</a>
+        <span>›</span>
+        <span>Ana Pérez</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn-secondary">Compartir expediente</button>
+        <button class="btn-primary">+ Agregar registro</button>
+      </div>
+    </header>
+
+    <!-- PATIENT PROFILE HERO -->
+    <section class="patient-hero">
+      <div class="patient-hero-left">
+        <div class="hero-avatar female">AP</div>
+        <div class="hero-info">
+          <div class="hero-name-row">
+            <h1>Ana Pérez Rodríguez</h1>
+            <span class="tag tag-red">Urgente</span>
+          </div>
+          <p class="hero-curp mono">CURP: PERA001120MDFRZN01</p>
+          <div class="hero-tags">
+            <span class="htag">24 años</span>
+            <span class="htag">Femenino</span>
+            <span class="htag blood">🩸 O+</span>
+            <span class="htag allergy">⚠️ Alergia: Penicilina</span>
+          </div>
+        </div>
+      </div>
+      <div class="patient-hero-right">
+        <div class="quick-stat"><p class="qs-num">12</p><p class="qs-label">Consultas registradas</p></div>
+        <div class="quick-stat"><p class="qs-num">3</p><p class="qs-label">Médicos tratantes</p></div>
+        <div class="quick-stat"><p class="qs-num">8</p><p class="qs-label">Estudios realizados</p></div>
+      </div>
+    </section>
+
+    <!-- TAB NAV -->
+    <div class="tab-nav">
+      <button class="tab-btn active" onclick="showTab('historial',this)">Historial Clínico</button>
+      <button class="tab-btn" onclick="showTab('tratamientos',this)">Tratamientos</button>
+      <button class="tab-btn" onclick="showTab('estudios',this)">Estudios</button>
+      <button class="tab-btn" onclick="showTab('antecedentes',this)">Antecedentes</button>
+      <button class="tab-btn" onclick="showTab('notas',this)">Notas Médicas</button>
+    </div>
+
+    <!-- TAB: HISTORIAL -->
+    <div class="tab-content active" id="tab-historial">
+      <div class="expediente-grid">
+
+        <div class="timeline-col">
+          <h3 class="section-title">Línea de tiempo</h3>
+          <div class="timeline">
+
+            <div class="tl-item urgente">
+              <div class="tl-dot"></div>
+              <div class="tl-card">
+                <div class="tl-date">08 Abr 2025</div>
+                <h4>Crisis asmática — Urgencias</h4>
+                <p>Paciente ingresa por disnea severa. SpO₂ 88%. Se aplica broncodilatador de acción corta (salbutamol). Responde favorablemente en 2h.</p>
+                <div class="tl-footer">
+                  <span class="tl-doctor">Dr. Ramírez</span>
+                  <span class="tl-place">IMSS, CDMX</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <div class="tl-card">
+                <div class="tl-date">15 Feb 2025</div>
+                <h4>Consulta de seguimiento</h4>
+                <p>Control de asma. Paciente reporta mejoría con fluticasona inhalada. Se mantiene tratamiento y se agenda espirometría de control.</p>
+                <div class="tl-footer">
+                  <span class="tl-doctor">Dra. Salinas</span>
+                  <span class="tl-place">Clínica Guadalajara</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <div class="tl-card">
+                <div class="tl-date">03 Nov 2024</div>
+                <h4>Diagnóstico de rinitis alérgica</h4>
+                <p>Se realiza prueba de prick test. Positivo para ácaros y pasto. Se inicia loratadina 10mg/día + lavados nasales con solución salina.</p>
+                <div class="tl-footer">
+                  <span class="tl-doctor">Dr. Orozco</span>
+                  <span class="tl-place">Hospital Angeles</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <div class="tl-card">
+                <div class="tl-date">12 Jun 2022</div>
+                <h4>Primer diagnóstico de asma</h4>
+                <p>Paciente de 20 años con tos crónica y sibilancias nocturnas. Espirometría confirma obstrucción reversible. Se inicia tratamiento con salbutamol SOS.</p>
+                <div class="tl-footer">
+                  <span class="tl-doctor">Dr. Ramírez</span>
+                  <span class="tl-place">Centro de Salud CDMX</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="side-col">
+          <!-- CONDITIONS -->
+          <div class="exp-card">
+            <h3>Condiciones activas</h3>
+            <div class="condition-list">
+              <div class="condition-item"><span class="cond-icon">🫁</span><div><p class="cond-name">Asma moderada persistente</p><p class="cond-since">Desde Jun 2022</p></div></div>
+              <div class="condition-item"><span class="cond-icon">🌿</span><div><p class="cond-name">Rinitis alérgica</p><p class="cond-since">Desde Nov 2024</p></div></div>
+            </div>
+          </div>
+
+          <!-- CURRENT MEDS -->
+          <div class="exp-card">
+            <h3>Medicamentos actuales</h3>
+            <div class="med-list">
+              <div class="med-item">
+                <div class="med-icon">💊</div>
+                <div>
+                  <p class="med-name">Fluticasona inhalada</p>
+                  <p class="med-dose">250mcg — 2 inhalaciones/día</p>
+                </div>
+              </div>
+              <div class="med-item">
+                <div class="med-icon">💊</div>
+                <div>
+                  <p class="med-name">Salbutamol (SOS)</p>
+                  <p class="med-dose">100mcg — Al necesitar</p>
+                </div>
+              </div>
+              <div class="med-item">
+                <div class="med-icon">💊</div>
+                <div>
+                  <p class="med-name">Loratadina</p>
+                  <p class="med-dose">10mg — 1 tableta/día</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TREATING DOCTORS -->
+          <div class="exp-card">
+            <h3>Médicos tratantes</h3>
+            <div class="treating-list">
+              <div class="treating-item">
+                <div class="net-avatar">DR</div>
+                <div><p class="net-name">Dr. Ramírez</p><p class="net-role">Medicina General</p></div>
+              </div>
+              <div class="treating-item">
+                <div class="net-avatar female">MS</div>
+                <div><p class="net-name">Dra. Salinas</p><p class="net-role">Neumóloga</p></div>
+              </div>
+              <div class="treating-item">
+                <div class="net-avatar">CO</div>
+                <div><p class="net-name">Dr. Orozco</p><p class="net-role">Alergólogo</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- TAB: TRATAMIENTOS -->
+    <div class="tab-content" id="tab-tratamientos">
+      <div class="simple-section">
+        <div class="tratamiento-card">
+          <div class="tc-header"><h4>Fluticasona inhalada 250mcg</h4><span class="tag tag-green">Activo</span></div>
+          <p>Corticosteroide inhalado para control de asma persistente moderada.</p>
+          <div class="tc-meta"><span>Inicio: 15 Feb 2025</span><span>Prescrito por: Dra. Salinas</span><span>Duración: Crónico</span></div>
+        </div>
+        <div class="tratamiento-card">
+          <div class="tc-header"><h4>Salbutamol inhalado 100mcg SOS</h4><span class="tag tag-green">Activo</span></div>
+          <p>Broncodilatador de acción corta para crisis agudas de asma.</p>
+          <div class="tc-meta"><span>Inicio: Jun 2022</span><span>Prescrito por: Dr. Ramírez</span><span>Duración: Crónico SOS</span></div>
+        </div>
+        <div class="tratamiento-card">
+          <div class="tc-header"><h4>Loratadina 10mg</h4><span class="tag tag-green">Activo</span></div>
+          <p>Antihistamínico para manejo de rinitis alérgica.</p>
+          <div class="tc-meta"><span>Inicio: Nov 2024</span><span>Prescrito por: Dr. Orozco</span><span>Duración: Crónico</span></div>
+        </div>
+        <div class="tratamiento-card inactive">
+          <div class="tc-header"><h4>Prednisona 30mg</h4><span class="tag tag-yellow">Finalizado</span></div>
+          <p>Corticosteroide oral para manejo de crisis severa.</p>
+          <div class="tc-meta"><span>Inicio: 08 Abr 2025</span><span>Fin: 14 Abr 2025</span><span>Prescrito por: Dr. Ramírez</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: ESTUDIOS -->
+    <div class="tab-content" id="tab-estudios">
+      <div class="estudios-grid">
+        <div class="estudio-card">
+          <div class="estudio-icon">📊</div>
+          <div class="estudio-info">
+            <h4>Espirometría</h4>
+            <p class="estudio-date">15 Feb 2025 · Clínica Guadalajara</p>
+            <p class="estudio-result">FEV1/FVC: 68% — Obstrucción moderada</p>
+          </div>
+          <button class="btn-outline">Ver resultado</button>
+        </div>
+        <div class="estudio-card">
+          <div class="estudio-icon">🩸</div>
+          <div class="estudio-info">
+            <h4>Biometría hemática</h4>
+            <p class="estudio-date">08 Abr 2025 · IMSS CDMX</p>
+            <p class="estudio-result">Leucocitos: 11.2 (↑) — Eosinófilos: 8%</p>
+          </div>
+          <button class="btn-outline">Ver resultado</button>
+        </div>
+        <div class="estudio-card">
+          <div class="estudio-icon">🌡️</div>
+          <div class="estudio-info">
+            <h4>Prueba prick test (alergia)</h4>
+            <p class="estudio-date">03 Nov 2024 · Hospital Angeles</p>
+            <p class="estudio-result">Positivo: ácaros (+++), pasto (++)</p>
+          </div>
+          <button class="btn-outline">Ver resultado</button>
+        </div>
+        <div class="estudio-card">
+          <div class="estudio-icon">🫁</div>
+          <div class="estudio-info">
+            <h4>Radiografía de tórax</h4>
+            <p class="estudio-date">08 Abr 2025 · IMSS CDMX</p>
+            <p class="estudio-result">Sin consolidaciones. Hiperinflación leve.</p>
+          </div>
+          <button class="btn-outline">Ver imagen</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: ANTECEDENTES -->
+    <div class="tab-content" id="tab-antecedentes">
+      <div class="antecedentes-grid">
+        <div class="ant-card">
+          <h3>🏠 Antecedentes Familiares</h3>
+          <ul class="ant-list">
+            <li>Madre: Asma bronquial</li>
+            <li>Abuelo materno: Diabetes Tipo 2</li>
+            <li>Tío paterno: Hipertensión arterial</li>
+          </ul>
+        </div>
+        <div class="ant-card">
+          <h3>🧬 Antecedentes Personales Patológicos</h3>
+          <ul class="ant-list">
+            <li>Asma bronquial moderada persistente (2022)</li>
+            <li>Rinitis alérgica (2024)</li>
+            <li>Alergia a Penicilina (reacción cutánea)</li>
+          </ul>
+        </div>
+        <div class="ant-card">
+          <h3>🏥 Antecedentes Quirúrgicos</h3>
+          <ul class="ant-list">
+            <li>Ninguno reportado</li>
+          </ul>
+        </div>
+        <div class="ant-card">
+          <h3>🚭 Hábitos y Estilo de Vida</h3>
+          <ul class="ant-list">
+            <li>No fumadora</li>
+            <li>No consume alcohol</li>
+            <li>Actividad física: Moderada (3x/semana)</li>
+            <li>Vive con mascotas (gato) — posible factor</li>
+          </ul>
+        </div>
+        <div class="ant-card">
+          <h3>💉 Vacunación</h3>
+          <ul class="ant-list">
+            <li>Esquema básico completo</li>
+            <li>COVID-19: 2 dosis + refuerzo</li>
+            <li>Influenza: Anual (última: Oct 2024)</li>
+          </ul>
+        </div>
+        <div class="ant-card">
+          <h3>👩 Antecedentes Gineco-obstétricos</h3>
+          <ul class="ant-list">
+            <li>Menarca: 13 años</li>
+            <li>Ciclos regulares: 28 días</li>
+            <li>G0 P0 A0</li>
+            <li>No usa anticonceptivos</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: NOTAS -->
+    <div class="tab-content" id="tab-notas">
+      <div class="notas-section">
+        <div class="nota-item">
+          <div class="nota-header">
+            <div class="net-avatar">DR</div>
+            <div><p class="net-name">Dr. Ramírez</p><p class="net-role">08 Abr 2025 · Medicina General</p></div>
+          </div>
+          <p class="nota-text">Paciente acude a urgencias en franca dificultad respiratoria. SpO₂ al ingreso 88%, con uso de músculos accesorios. Se administra salbutamol nebulizado en 3 ciclos. Respuesta favorable. Se decide hospitalización para observación de 24h. Recomiendo agregar montelukast al esquema.</p>
+        </div>
+        <div class="nota-item">
+          <div class="nota-header">
+            <div class="net-avatar female">MS</div>
+            <div><p class="net-name">Dra. Salinas</p><p class="net-role">15 Feb 2025 · Neumología</p></div>
+          </div>
+          <p class="nota-text">Espirometría confirma asma moderada. Técnica inhalatoria de la paciente es deficiente, se brindó entrenamiento con cámara espaciadora. Se ajusta dosis de fluticasona a 250mcg BID. Agendar control en 3 meses.</p>
+        </div>
+        <div class="new-nota">
+          <h3>Agregar nota médica</h3>
+          <textarea placeholder="Escriba sus observaciones clínicas, diagnóstico diferencial o plan de manejo…" rows="4"></textarea>
+          <div class="nota-actions">
+            <select><option>Nota de evolución</option><option>Diagnóstico</option><option>Plan de tratamiento</option><option>Interconsulta</option></select>
+            <button class="btn-primary">Guardar nota</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
